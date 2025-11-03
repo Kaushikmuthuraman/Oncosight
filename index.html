@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OncoSight - Multi-Modal Cancer Risk &amp; Intervention Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav id="navbar" class="navbar" style="display: none;">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <svg class="heartbeat-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+                <span class="brand-text">OncoSight</span>
+            </div>
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-page="my-health">My Health</button>
+                <button class="nav-tab" data-page="lifestyle">Lifestyle</button>
+                <button class="nav-tab" data-page="doctor-feedback">Doctor Feedback</button>
+                <button class="nav-tab" data-page="reports">Reports</button>
+                <button class="nav-tab" data-page="settings">Settings</button>
+            </div>
+            <div class="nav-user">
+                <span class="username">kaushikmuthuramanm.cse2024</span>
+                <button class="btn-logout" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Page -->
+    <div id="login-page" class="page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-brand">
+                    <svg class="heartbeat-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                    <span class="auth-brand-text">OncoSight</span>
+                </div>
+                
+                <h1 class="auth-title">Welcome Back</h1>
+                <p class="auth-subtitle">Sign in to your account to continue</p>
+                
+                <form class="auth-form" id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label">Email or Username</label>
+                        <input type="text" class="form-input" placeholder="Enter your email or username" required />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-input" placeholder="Enter your password" required />
+                    </div>
+                    
+                    <div class="auth-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" />
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="auth-link">Forgot Password?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-full-width">Sign In</button>
+                </form>
+                
+                <div class="auth-divider">
+                    <span>OR</span>
+                </div>
+                
+                <button class="btn btn-outline btn-full-width google-btn">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z" fill="#4285F4"/>
+                        <path d="M9.003 18c2.43 0 4.467-.806 5.956-2.184l-2.909-2.258c-.806.54-1.837.86-3.047.86-2.344 0-4.328-1.584-5.036-3.711H.96v2.332C2.44 15.983 5.485 18 9.003 18z" fill="#34A853"/>
+                        <path d="M3.964 10.71c-.18-.54-.282-1.117-.282-1.71 0-.593.102-1.17.282-1.71V4.958H.957C.347 6.173 0 7.548 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/>
+                        <path d="M9.003 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.464.891 11.426 0 9.003 0 5.485 0 2.44 2.017.96 4.958L3.967 7.29c.708-2.127 2.692-3.71 5.036-3.71z" fill="#EA4335"/>
+                    </svg>
+                    Sign in with Google
+                </button>
+                
+                <p class="auth-footer">
+                    Don't have an account? <a href="#" class="auth-link-primary" id="goToRegisterLink">Create one</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="register-page" class="page">
+        <div class="auth-container">
+            <div class="auth-card auth-card-wide">
+                <div class="auth-brand">
+                    <svg class="heartbeat-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                    <span class="auth-brand-text">OncoSight</span>
+                </div>
+                
+                <h1 class="auth-title">Create Your Account</h1>
+                <p class="auth-subtitle">Join OncoSight to track and reduce your cancer risk</p>
+                
+                <form class="auth-form" id="registerForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">First Name *</label>
+                            <input type="text" class="form-input" placeholder="Enter first name" required />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Last Name *</label>
+                            <input type="text" class="form-input" placeholder="Enter last name" required />
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Email Address *</label>
+                        <input type="email" class="form-input" placeholder="Enter your email" required />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Username *</label>
+                        <input type="text" class="form-input" placeholder="Choose a username" required />
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Password *</label>
+                            <input type="password" class="form-input" id="registerPassword" placeholder="Create password" required />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Confirm Password *</label>
+                            <input type="password" class="form-input" placeholder="Confirm password" required />
+                        </div>
+                    </div>
+                    
+                    <div class="password-strength" id="passwordStrength">
+                        <div class="strength-bar">
+                            <div class="strength-bar-fill" id="strengthBarFill"></div>
+                        </div>
+                        <span class="strength-text" id="strengthText">Password strength</span>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Date of Birth *</label>
+                            <input type="date" class="form-input" required />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Gender *</label>
+                            <select class="form-input" required>
+                                <option value="">Select gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                                <option value="prefer-not-to-say">Prefer not to say</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Phone Number (Optional)</label>
+                        <input type="tel" class="form-input" placeholder="Enter phone number" />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" required />
+                            <span>I agree to the <a href="#" class="auth-link">Terms of Service</a> and <a href="#" class="auth-link">Privacy Policy</a></span>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-full-width">Create Account</button>
+                </form>
+                
+                <p class="auth-footer">
+                    Already have an account? <a href="#" class="auth-link-primary" id="goToLoginLink">Sign In</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Landing Page -->
+    <div id="landing-page" class="page active">
+        <div class="landing-container">
+            <div class="hero-section">
+                <h1 class="hero-title">Multi-Modal Cancer Risk &amp; Intervention Dashboard</h1>
+                <p class="hero-subtitle">Predict, explain, and prevent cancer risk with AI. Empowering doctors, patients, and clinics with actionable insights and personalized recommendations.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-large" id="startTrialBtn">Start Free Trial</button>
+                    <button class="btn btn-secondary btn-large" id="signInBtn">Sign In</button>
+                </div>
+            </div>
+
+            <div class="feature-cards">
+                <div class="feature-card">
+                    <h3 class="feature-title">AI Risk Prediction</h3>
+                    <p class="feature-description">Advanced machine learning models analyze multiple risk factors to provide accurate cancer risk assessments</p>
+                </div>
+                <div class="feature-card">
+                    <h3 class="feature-title">Explainable Insights</h3>
+                    <p class="feature-description">Analysis shows which factors contribute most to risk, making AI decisions transparent and actionable</p>
+                </div>
+                <div class="feature-card">
+                    <h3 class="feature-title">Personalized Prevention</h3>
+                    <p class="feature-description">Recommendations show how lifestyle changes can reduce cancer risk over time</p>
+                </div>
+            </div>
+
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-value">95%</div>
+                    <div class="stat-label">Prediction Accuracy</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">10K+</div>
+                    <div class="stat-label">Patients Assessed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">24/7</div>
+                    <div class="stat-label">Real-time Monitoring</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Health Page -->
+    <div id="my-health-page" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">Welcome, Sarah Johnson</h1>
+                <p class="page-subtitle">Your personalized cancer risk assessment and health insights</p>
+            </div>
+
+            <div class="alert alert-success" id="personalizedAlert">
+                <span>Great progress! You improved your sleep this week. Your risk may drop by 5% if you maintain this pattern.</span>
+            </div>
+
+            <div class="risk-card">
+                <div class="risk-header">
+                    <h2>Cancer Risk Assessment</h2>
+                    <span class="risk-badge risk-medium">Medium Risk</span>
+                </div>
+                <div class="risk-score">
+                    <div class="score-circle">
+                        <span class="score-number">38%</span>
+                    </div>
+                </div>
+                <div class="risk-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 38%; background-color: #D97706;"></div>
+                    </div>
+                    <div class="progress-labels">
+                        <span>0%</span>
+                        <span>100%</span>
+                    </div>
+                </div>
+                <p class="risk-description">You have a medium risk of developing breast cancer. The good news is that many risk factors are within your control. Check the recommendations below to see how you can reduce your risk.</p>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-button active" data-tab="overview">Overview</button>
+                <button class="tab-button" data-tab="recommendations">Recommendations</button>
+                <button class="tab-button" data-tab="what-if">What-If Simulator</button>
+                <button class="tab-button" data-tab="lifestyle-tracking">Lifestyle Tracking</button>
+            </div>
+
+            <div class="tab-content active" data-tab-content="overview">
+                <div class="metric-cards-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">Last Checkup</div>
+                        <div class="metric-value">2025-01-20</div>
+                        <div class="metric-detail">Next checkup in 3 months</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">BMI</div>
+                        <div class="metric-value">24.2</div>
+                        <div class="metric-detail">Normal range</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Active Recommendations</div>
+                        <div class="metric-value">0</div>
+                        <div class="metric-detail">Personalized for you</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" data-tab-content="recommendations">
+                <p class="tab-placeholder">Personalized recommendations will appear here based on your risk factors and health data.</p>
+            </div>
+
+            <div class="tab-content" data-tab-content="what-if">
+                <!-- Patient Selector -->
+                <div class="patient-selector-section">
+                    <label class="form-label">Select Patient:</label>
+                    <select id="patientSelector" class="form-input" style="max-width: 300px;">
+                        <option value="0">Sarah Johnson (Current)</option>
+                        <option value="1">Michael Chen</option>
+                        <option value="2">Emma Rodriguez</option>
+                        <option value="3">James Wilson</option>
+                    </select>
+                </div>
+
+                <div class="simulator-grid">
+                    <!-- Left Column: Current Status -->
+                    <div class="simulator-left">
+                        <div class="status-card">
+                            <h3>Your Current Status</h3>
+                            <div class="current-risk-display">
+                                <div class="current-risk-number" id="currentRiskDisplay">38%</div>
+                                <span class="risk-badge risk-medium" id="currentRiskBadge">Medium Risk</span>
+                            </div>
+                            <p class="status-text">Based on your current lifestyle and health metrics</p>
+                            <div class="risk-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="currentRiskBar" style="width: 38%; background-color: #D97706;"></div>
+                                </div>
+                            </div>
+                            <p class="status-date">Data as of November 01, 2025</p>
+                        </div>
+
+                        <!-- Predicted Results -->
+                        <div class="status-card predicted-card">
+                            <h3>Predicted Impact</h3>
+                            <div class="predicted-risk-display">
+                                <div class="predicted-risk-label">Projected Risk Score</div>
+                                <div class="predicted-risk-number" id="projectedRiskDisplay">38%</div>
+                                <span class="risk-badge risk-medium" id="projectedRiskBadge">Medium Risk</span>
+                            </div>
+                            <div class="comparison-section">
+                                <div class="comparison-item">
+                                    <span class="comparison-label">Current Risk:</span>
+                                    <span class="comparison-value" id="comparisonCurrent">38%</span>
+                                </div>
+                                <div class="comparison-item">
+                                    <span class="comparison-label">Projected Risk:</span>
+                                    <span class="comparison-value" id="comparisonProjected">38%</span>
+                                </div>
+                                <div class="comparison-item impact-change">
+                                    <span class="comparison-label">Change:</span>
+                                    <span class="comparison-value" id="comparisonChange">0%</span>
+                                </div>
+                            </div>
+                            <div class="impact-breakdown" id="impactBreakdown">
+                                <h4>Impact Breakdown</h4>
+                                <p class="no-changes">Adjust sliders to see predicted changes</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Simulator Controls -->
+                    <div class="simulator-right">
+                        <h2>Lifestyle Factors</h2>
+                        <p class="simulator-subtitle">Adjust the factors below to see predicted changes</p>
+
+                        <!-- Physical Activity Category -->
+                        <div class="factor-category">
+                            <h3 class="category-title">Physical Activity</h3>
+                            
+                            <div class="slider-control">
+                                <div class="slider-header">
+                                    <label class="slider-label">Daily Steps</label>
+                                    <span class="info-icon" title="More daily steps reduce cancer risk and improve overall health">ⓘ</span>
+                                </div>
+                                <div class="slider-value" id="stepsValue">9500 / 10000 steps</div>
+                                <input type="range" class="slider" id="stepsSlider" min="5000" max="15000" step="500" value="9500">
+                                <div class="slider-range">
+                                    <span>5000</span>
+                                    <span>15000</span>
+                                </div>
+                            </div>
+
+                            <div class="slider-control">
+                                <div class="slider-header">
+                                    <label class="slider-label">Exercise Minutes</label>
+                                    <span class="info-icon" title="Regular exercise strengthens immune system and reduces risk">ⓘ</span>
+                                </div>
+                                <div class="slider-value" id="exerciseValue">0 / 60 minutes recommended</div>
+                                <input type="range" class="slider" id="exerciseSlider" min="0" max="120" step="10" value="0">
+                                <div class="slider-range">
+                                    <span>0</span>
+                                    <span>120</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nutrition & Hydration Category -->
+                        <div class="factor-category">
+                            <h3 class="category-title">Nutrition &amp; Hydration</h3>
+                            
+                            <div class="slider-control">
+                                <div class="slider-header">
+                                    <label class="slider-label">Water Intake</label>
+                                    <span class="info-icon" title="Proper hydration aids cellular health and metabolism">ⓘ</span>
+                                </div>
+                                <div class="slider-value" id="waterValue">7.5 / 8 glasses</div>
+                                <input type="range" class="slider" id="waterSlider" min="0" max="12" step="0.5" value="7.5">
+                                <div class="slider-range">
+                                    <span>0</span>
+                                    <span>12</span>
+                                </div>
+                            </div>
+
+                            <div class="slider-control">
+                                <div class="slider-header">
+                                    <label class="slider-label">Healthy Meals per Week</label>
+                                    <span class="info-icon" title="Nutritious meals reduce inflammation and cancer risk">ⓘ</span>
+                                </div>
+                                <div class="slider-value" id="mealsValue">18 / 21 meals</div>
+                                <input type="range" class="slider" id="mealsSlider" min="0" max="21" step="1" value="18">
+                                <div class="slider-range">
+                                    <span>0</span>
+                                    <span>21</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sleep & Recovery Category -->
+                        <div class="factor-category">
+                            <h3 class="category-title">Sleep &amp; Recovery</h3>
+                            
+                            <div class="slider-control">
+                                <div class="slider-header">
+                                    <label class="slider-label">Average Sleep Hours</label>
+                                    <span class="info-icon" title="Adequate sleep supports immune function and cellular repair">ⓘ</span>
+                                </div>
+                                <div class="slider-value" id="sleepValue">7.5 / 8 hours</div>
+                                <input type="range" class="slider" id="sleepSlider" min="4" max="10" step="0.5" value="7.5">
+                                <div class="slider-range">
+                                    <span>4</span>
+                                    <span>10</span>
+                                </div>
+                            </div>
+
+                            <div class="slider-control">
+                                <div class="slider-header">
+                                    <label class="slider-label">Sleep Quality</label>
+                                    <span class="info-icon" title="Good sleep quality reduces cancer risk">ⓘ</span>
+                                </div>
+                                <select class="form-input" id="sleepQualitySelect">
+                                    <option value="0">Poor</option>
+                                    <option value="1">Fair</option>
+                                    <option value="2" selected>Good</option>
+                                    <option value="3">Excellent</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Health Metrics Category -->
+                        <div class="factor-category">
+                            <h3 class="category-title">Health Metrics</h3>
+                            
+                            <div class="slider-control">
+                                <div class="slider-header">
+                                    <label class="slider-label">Body Mass Index (BMI)</label>
+                                    <span class="info-icon" title="Maintaining healthy BMI reduces cancer risk">ⓘ</span>
+                                </div>
+                                <div class="slider-value" id="bmiValue">24.2 (Normal range)</div>
+                                <input type="range" class="slider" id="bmiSlider" min="18" max="35" step="0.5" value="24.2">
+                                <div class="slider-range">
+                                    <span>18</span>
+                                    <span>35</span>
+                                </div>
+                            </div>
+
+                            <div class="slider-control">
+                                <div class="slider-header">
+                                    <label class="slider-label">Stress Level</label>
+                                    <span class="info-icon" title="Lower stress reduces inflammation and improves health">ⓘ</span>
+                                </div>
+                                <div class="slider-value" id="stressValue">5 / 10</div>
+                                <input type="range" class="slider" id="stressSlider" min="0" max="10" step="1" value="5">
+                                <div class="slider-range">
+                                    <span>0 (No stress)</span>
+                                    <span>10 (High stress)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="simulator-actions">
+                            <button class="btn btn-outline" id="resetBtn">Reset to Current</button>
+                            <button class="btn btn-primary" id="saveScenarioBtn">Save Scenario</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendations Section -->
+                <div class="recommendations-section">
+                    <h2>Smart Recommendations</h2>
+                    <p class="section-subtitle">Personalized suggestions based on your adjustments</p>
+                    <div class="recommendations-grid" id="recommendationsGrid">
+                        <!-- Recommendations will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Comparison Chart -->
+                <div class="chart-section">
+                    <h2>Visual Comparison</h2>
+                    <p class="section-subtitle">Current vs. Projected Risk Factors</p>
+                    <div class="chart-container" style="height: 400px;">
+                        <canvas id="comparisonChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" data-tab-content="lifestyle-tracking">
+                <p class="tab-placeholder">Track your daily lifestyle metrics and see how they affect your cancer risk.</p>
+            </div>
+
+            <div class="risk-factors-section">
+                <h2>Risk Factor Analysis</h2>
+                <p class="section-subtitle">Understanding what affects your cancer risk</p>
+                <div class="chart-container" style="height: 400px;">
+                    <canvas id="riskFactorsChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lifestyle Page -->
+    <div id="lifestyle-page" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">Lifestyle Tracking</h1>
+                <p class="page-subtitle">Monitor your daily health metrics and activity</p>
+            </div>
+
+            <div class="lifestyle-metrics">
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <span class="progress-label">Daily Steps</span>
+                    </div>
+                    <div class="circular-progress" data-percentage="95">
+                        <svg class="circular-svg" width="120" height="120">
+                            <circle class="progress-ring-bg" cx="60" cy="60" r="50"></circle>
+                            <circle class="progress-ring-fill" cx="60" cy="60" r="50" style="stroke: #6B7280; stroke-dasharray: 314; stroke-dashoffset: 15.7;"></circle>
+                        </svg>
+                        <div class="progress-text">
+                            <span class="progress-percentage">95%</span>
+                        </div>
+                    </div>
+                    <div class="progress-info">9500 / 10000 steps</div>
+                </div>
+
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <span class="progress-label">Water Intake</span>
+                    </div>
+                    <div class="circular-progress" data-percentage="94">
+                        <svg class="circular-svg" width="120" height="120">
+                            <circle class="progress-ring-bg" cx="60" cy="60" r="50"></circle>
+                            <circle class="progress-ring-fill" cx="60" cy="60" r="50" style="stroke: #6B7280; stroke-dasharray: 314; stroke-dashoffset: 18.8;"></circle>
+                        </svg>
+                        <div class="progress-text">
+                            <span class="progress-percentage">94%</span>
+                        </div>
+                    </div>
+                    <div class="progress-info">7.5 / 8 glasses</div>
+                </div>
+
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <span class="progress-label">Sleep Hours</span>
+                    </div>
+                    <div class="circular-progress" data-percentage="94">
+                        <svg class="circular-svg" width="120" height="120">
+                            <circle class="progress-ring-bg" cx="60" cy="60" r="50"></circle>
+                            <circle class="progress-ring-fill" cx="60" cy="60" r="50" style="stroke: #6B7280; stroke-dasharray: 314; stroke-dashoffset: 18.8;"></circle>
+                        </svg>
+                        <div class="progress-text">
+                            <span class="progress-percentage">94%</span>
+                        </div>
+                    </div>
+                    <div class="progress-info">7.5 / 8 hours</div>
+                </div>
+
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <span class="progress-label">Healthy Meals</span>
+                    </div>
+                    <div class="circular-progress" data-percentage="86">
+                        <svg class="circular-svg" width="120" height="120">
+                            <circle class="progress-ring-bg" cx="60" cy="60" r="50"></circle>
+                            <circle class="progress-ring-fill" cx="60" cy="60" r="50" style="stroke: #6B7280; stroke-dasharray: 314; stroke-dashoffset: 44.0;"></circle>
+                        </svg>
+                        <div class="progress-text">
+                            <span class="progress-percentage">86%</span>
+                        </div>
+                    </div>
+                    <div class="progress-info">18 / 21 meals/week</div>
+                </div>
+            </div>
+
+            <div class="chart-section">
+                <h2>Weekly Activity Trends</h2>
+                <div class="chart-container" style="height: 300px;">
+                    <canvas id="weeklyStepsChart"></canvas>
+                </div>
+            </div>
+
+            <div class="charts-row">
+                <div class="chart-section">
+                    <h2>Sleep Patterns</h2>
+                    <div class="chart-container" style="height: 250px;">
+                        <canvas id="sleepPatternsChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-section">
+                    <h2>Hydration Tracking</h2>
+                    <div class="chart-container" style="height: 250px;">
+                        <canvas id="hydrationChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Doctor Feedback Page -->
+    <div id="doctor-feedback-page" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">Doctor Feedback</h1>
+                <p class="page-subtitle">Messages and recommendations from your healthcare provider</p>
+            </div>
+
+            <div class="section">
+                <h2>Recent Messages</h2>
+                <div class="messages-list">
+                    <!-- Messages will be populated dynamically based on logged-in user -->
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Action Items</h2>
+                <p class="section-subtitle">Recommendations to follow</p>
+                <div class="action-items-list">
+                    <!-- Action items will be populated dynamically based on logged-in user -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reports Page -->
+    <div id="reports-page" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">My Reports</h1>
+                <p class="page-subtitle">View your health assessment reports and track your progress</p>
+            </div>
+
+            <div class="section">
+                <h2>Health Reports Timeline</h2>
+                <p class="section-subtitle">Your cancer risk assessments over time</p>
+                <div class="reports-list">
+                    <!-- Reports will be populated dynamically based on logged-in user -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Doctor Portal Page -->
+    <div id="doctor-portal-page" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">Doctor Portal</h1>
+                <p class="page-subtitle">Monitor and manage your patients' health data</p>
+            </div>
+
+            <div class="doctor-nav">
+                <button class="doctor-nav-btn active" data-view="patients">Patients</button>
+                <button class="doctor-nav-btn" data-view="statistics">Statistics</button>
+            </div>
+
+            <!-- Patients View -->
+            <div id="doctorPatientsView" class="doctor-view active">
+                <h2>My Patients</h2>
+                <div class="patients-grid" id="patientsGrid">
+                    <!-- Patient cards will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Patient Detail View -->
+            <div id="doctorPatientDetail" class="doctor-view">
+                <div class="detail-header">
+                    <button class="btn btn-outline" id="backToPatientsBtn">← Back to Patients</button>
+                </div>
+                <div class="patient-detail-card">
+                    <div class="patient-detail-header">
+                        <div>
+                            <h2 id="detailPatientName">Patient Name</h2>
+                            <p id="detailPatientInfo" class="patient-info">Age • Gender • Cancer Type</p>
+                        </div>
+                        <div class="detail-risk-display">
+                            <div class="detail-risk-score" id="detailRiskScore">38%</div>
+                            <span class="risk-badge risk-medium" id="detailRiskBadge">Medium Risk</span>
+                        </div>
+                    </div>
+                    <div class="patient-stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-card-label">Avg Daily Steps</div>
+                            <div class="stat-card-value" id="detailAvgSteps">9,500</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card-label">Avg Water Intake</div>
+                            <div class="stat-card-value" id="detailAvgWater">7.5 glasses</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card-label">Avg Sleep Hours</div>
+                            <div class="stat-card-value" id="detailAvgSleep">7.5 hours</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card-label">Avg BMI</div>
+                            <div class="stat-card-value" id="detailAvgBMI">24.2</div>
+                        </div>
+                    </div>
+                    <div class="patient-charts">
+                        <div class="chart-section">
+                            <h3>Daily Steps Trend (90 days)</h3>
+                            <div class="chart-container" style="height: 250px;">
+                                <canvas id="patientStepsChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-section">
+                            <h3>Water Intake Trend (90 days)</h3>
+                            <div class="chart-container" style="height: 250px;">
+                                <canvas id="patientWaterChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-section">
+                            <h3>Sleep Hours Trend (90 days)</h3>
+                            <div class="chart-container" style="height: 250px;">
+                                <canvas id="patientSleepChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-section">
+                            <h3>Risk Score History (90 days)</h3>
+                            <div class="chart-container" style="height: 250px;">
+                                <canvas id="patientRiskChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="doctor-notes-section">
+                        <h3>Doctor Notes</h3>
+                        <textarea class="form-input" id="doctorNotes" rows="4" placeholder="Add notes about this patient..."></textarea>
+                        <button class="btn btn-primary" id="saveNotesBtn">Save Notes</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics View -->
+            <div id="doctorStatisticsView" class="doctor-view">
+                <h2>Patient Statistics</h2>
+                <p class="section-subtitle">Overview of all patients under your care</p>
+                <div class="stats-overview">
+                    <div class="overview-card">
+                        <div class="overview-label">Total Patients</div>
+                        <div class="overview-value">5</div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="overview-label">High Risk Patients</div>
+                        <div class="overview-value" style="color: #DC2626;">1</div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="overview-label">Medium Risk Patients</div>
+                        <div class="overview-value" style="color: #D97706;">2</div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="overview-label">Low Risk Patients</div>
+                        <div class="overview-value" style="color: #059669;">2</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Page -->
+    <div id="settings-page" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">Settings</h1>
+                <p class="page-subtitle">Manage your profile and preferences</p>
+            </div>
+
+            <div class="settings-grid">
+                <div class="settings-column">
+                    <div class="section">
+                        <h2>Profile Information</h2>
+                        <p class="section-subtitle">Update your personal details</p>
+                        <form class="settings-form" id="profileForm">
+                            <div class="form-group">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-input" value="kaushikmuthuramanm.cse2024" />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-input" value="kaushikmuthuramanm.cse2024@citchennai.net" />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" class="form-input" value="+1 (555) 000-0000" />
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </form>
+                    </div>
+
+                    <div class="section">
+                        <h2>Health Goals</h2>
+                        <p class="section-subtitle">Set your daily health targets</p>
+                        <form class="settings-form" id="goalsForm">
+                            <div class="form-group">
+                                <label class="form-label">Daily Steps Goal</label>
+                                <input type="number" class="form-input" value="10000" />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Water Intake (glasses)</label>
+                                <input type="number" class="form-input" value="8" />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Sleep Hours</label>
+                                <input type="number" class="form-input" value="8" />
+                            </div>
+                            <button type="submit" class="btn btn-primary">Update Goals</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="settings-column">
+                    <div class="section">
+                        <h2>Notifications</h2>
+                        <p class="section-subtitle">Manage your notification preferences</p>
+                        <div class="toggle-list">
+                            <div class="toggle-item">
+                                <div class="toggle-info">
+                                    <div class="toggle-label">Email Notifications</div>
+                                    <div class="toggle-description">Receive updates from your doctor</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked />
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="toggle-item">
+                                <div class="toggle-info">
+                                    <div class="toggle-label">Health Reminders</div>
+                                    <div class="toggle-description">Get reminders for lifestyle goals</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked />
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="toggle-item">
+                                <div class="toggle-info">
+                                    <div class="toggle-label">Report Notifications</div>
+                                    <div class="toggle-description">Alerts when new reports are available</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked />
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h2>Integrations</h2>
+                        <p class="section-subtitle">Connect health tracking devices</p>
+                        <div class="integration-list">
+                            <div class="integration-card">
+                                <div class="integration-info">
+                                    <div class="integration-name">Google Fit</div>
+                                    <div class="integration-description">Sync activity and health data</div>
+                                </div>
+                                <button class="btn btn-outline">Connect</button>
+                            </div>
+                            <div class="integration-card">
+                                <div class="integration-info">
+                                    <div class="integration-name">Apple Health</div>
+                                    <div class="integration-description">Import health metrics</div>
+                                </div>
+                                <button class="btn btn-outline">Connect</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Doctor Portal</h2>
+                <p class="section-subtitle">Access patient management and monitoring tools</p>
+                <button class="btn btn-primary" id="accessDoctorPortalBtn">Access Doctor Portal</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
